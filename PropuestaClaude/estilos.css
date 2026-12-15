@@ -1,0 +1,61 @@
+/* ===== Colores (cámbialos aquí y cambia toda la web) ===== */
+:root{
+  --verde:#1F4D3A; --verde-oscuro:#173A2C; --papel:#F2EFE4; --papel2:#E6E2D0;
+  --tinta:#1B2420; --mostaza:#E3A82B; --sello:#B8372F;
+  --bs-body-font-family:'Hanken Grotesk',system-ui,sans-serif;
+  --bs-body-bg:var(--papel); --bs-body-color:var(--tinta);
+}
+h1,h2,h3,h4,.titulo{font-family:'Young Serif',Georgia,serif;font-weight:400}
+a{color:inherit}
+
+/* Barra de navegación */
+.navbar{background:var(--verde-oscuro)}
+.navbar .nav-link,.navbar-brand{color:#F2EFE4}
+.navbar .nav-link:hover,.navbar .nav-link.active{color:var(--mostaza)}
+.btn-mostaza{background:var(--mostaza);color:var(--tinta);font-weight:700;border:0}
+.btn-mostaza:hover{background:#f0b93f;color:var(--tinta)}
+.btn-filtro{border:2px solid var(--verde);color:var(--verde);background:transparent;font-weight:600}
+.btn-filtro.activo,.btn-filtro:hover{background:var(--verde);color:#fff}
+.estado{font-size:.85rem;padding:.25rem .7rem;border-radius:2rem;background:#0003;color:#fff}
+.estado::before{content:"";display:inline-block;width:.55rem;height:.55rem;border-radius:50%;margin-right:.4rem;background:#7be09a}
+.estado.cerrado::before{background:#ff8a80}
+
+/* Portadas */
+.portada{background:var(--verde);color:#F2EFE4;padding:4rem 0 0;overflow:hidden}
+.portada h1{font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.05;max-width:12ch}
+.cabecera-pagina{background:var(--verde);color:#F2EFE4;padding:3rem 0 0}
+.cabecera-pagina h1{font-size:clamp(2rem,5vw,3.2rem)}
+.estante{display:flex;align-items:flex-end;gap:6px;margin-top:3rem;border-bottom:14px solid #0F2A20;padding:0 .5rem}
+.lomo{flex:1 1 0;min-width:22px;border-radius:3px 3px 0 0;transition:transform .2s}
+.lomo:hover{transform:translateY(-14px)}
+.fondo-alt{background:var(--papel2)}
+
+/* Libros */
+.libro{background:#fff;border-radius:6px;border:1px solid #0001;height:100%;transition:box-shadow .2s}
+.libro:hover{box-shadow:0 .6rem 1.2rem #0002}
+.tapa{aspect-ratio:2/3;margin:1rem 1rem 0;border-radius:3px 8px 8px 3px;display:flex;align-items:center;
+      padding:1rem;color:#fff;text-align:center;justify-content:center;font-family:'Young Serif',serif;
+      font-size:1.15rem;box-shadow:inset 8px 0 0 #0003}
+.precio{font-weight:700;font-size:1.1rem}
+
+/* Notas del equipo */
+.nota{background:#FFF3B8;padding:1.2rem 1.4rem;transform:rotate(-1.5deg);box-shadow:0 .4rem .8rem #0002;
+      font-family:'Young Serif',serif;font-size:1.1rem}
+.nota small{font-family:'Hanken Grotesk',sans-serif;display:block;margin-top:.5rem}
+.col-md-4:nth-child(even) .nota{transform:rotate(1.2deg)}
+
+/* Fichas de eventos */
+.ficha{background:#fff;border:2px dashed var(--tinta);padding:1rem 1.2rem;height:100%}
+.ficha .fecha{font-family:'Young Serif',serif;font-size:2rem;color:var(--sello);line-height:1}
+
+/* Equipo */
+.avatar{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+        color:#fff;font-family:'Young Serif',serif;font-size:1.5rem}
+
+footer{background:var(--verde-oscuro);color:#F2EFE4}
+footer a{text-decoration:none}
+footer a:hover{color:var(--mostaza)}
+.offcanvas{background:var(--papel)}
+
+@media (max-width:576px){.lomo{min-width:14px}.tapa{font-size:1rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

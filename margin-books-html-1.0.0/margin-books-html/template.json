@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "slug": "margin-books",
+  "name": "Margin Books",
+  "version": "1.0.0",
+  "category": "Independent bookshop",
+  "author": "Free CSS Templates",
+  "license": "MIT",
+  "description": "Margin Books — a modern classic multipage website with useful directories, detailed content and progressive enhancement.",
+  "pages": [
+    {
+      "path": "index.html",
+      "title": "Home",
+      "indexable": true
+    },
+    {
+      "path": "bookshop.html",
+      "title": "Our bookshop",
+      "indexable": true
+    },
+    {
+      "path": "books.html",
+      "title": "Books",
+      "indexable": true
+    },
+    {
+      "path": "orchard-notebook.html",
+      "title": "The Orchard Notebook",
+      "indexable": true
+    },
+    {
+      "path": "reading-lists.html",
+      "title": "Reading lists",
+      "indexable": true
+    },
+    {
+      "path": "events.html",
+      "title": "Events",
+      "indexable": true
+    },
+    {
+      "path": "reading-evening.html",
+      "title": "An Evening of Reading",
+      "indexable": true
+    },
+    {
+      "path": "ordering.html",
+      "title": "Ordering & collection questions",
+      "indexable": true
+    },
+    {
+      "path": "visit.html",
+      "title": "Visit & contact",
+      "indexable": true
+    },
+    {
+      "path": "404.html",
+      "title": "404",
+      "indexable": false
+    }
+  ],
+  "stack": {
+    "generator": "Astro 7.4.4",
+    "styling": "Plain CSS",
+    "javascript": "Vanilla JavaScript"
+  },
+  "features": [
+    "Combined keyword, genre and format book filters",
+    "Browser-local reading list with persistence and storage-failure feedback",
+    "Complete original book concept and fictional event profile",
+    "Event-type filters and ordering questions",
+    "Book/event-aware reviewable email drafts"
+  ],
+  "contact": {
+    "mode": "email-enquiry-draft",
+    "backendIncluded": false,
+    "demoRecipient": "hello@marginbooks.example"
+  },
+  "downloads": [
+    "html",
+    "astro"
+  ],
+  "assetsLicense": "Original code, writing, logo and catalogue illustrations: MIT. Photography: Pexels License. Renamed font subset derivatives: SIL OFL. See ASSETS.md.",
+  "requirements": {
+    "html": "Any static host; configure HTTP 404 handling. No Node/build required.",
+    "astro": "Node.js >=22.23.4; npm >=9.6.5."
+  }
+}

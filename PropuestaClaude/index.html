@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lomo · Librería independiente</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="estilos.css" rel="stylesheet">
+</head>
+<body>
+
+<div id="cabecera"></div>
+
+<header class="portada">
+  <div class="container">
+    <p class="mb-2">Librería independiente con café</p>
+    <h1>Libros elegidos por personas, no por algoritmos.</h1>
+    <p class="mt-3 mb-4" style="max-width:48ch">Pasa por el mostrador, pide un café y llévate algo que no sabías que buscabas. También puedes reservar aquí y recogerlo en tienda.</p>
+    <a href="libros.html" class="btn btn-mostaza btn-lg">Ver todos los libros</a>
+    <div class="estante" id="estante" aria-hidden="true"></div>
+  </div>
+</header>
+
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <h2 class="mb-0">Novedades en el estante</h2>
+      <a href="libros.html">Ver todos</a>
+    </div>
+    <div class="row g-4" id="destacados"></div>
+  </div>
+</section>
+
+<section class="py-5 fondo-alt">
+  <div class="container">
+    <h2 class="mb-4">Lo que recomienda el equipo</h2>
+    <div class="row g-4">
+      <div class="col-md-4"><div class="nota">«Lo leí en una tarde y me quedé un rato mirando la pared.»<small>Marta, sobre <em>El invierno de las gaviotas</em></small></div></div>
+      <div class="col-md-4"><div class="nota">«Para quien cree que el ensayo es aburrido. No lo es.»<small>Julián, sobre <em>Mapas para perderse</em></small></div></div>
+      <div class="col-md-4"><div class="nota">«Lo he regalado ya doce veces.»<small>Lucía, sobre <em>La casa de los faroles</em></small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <h2 class="mb-0">Próximos eventos</h2>
+      <a href="eventos.html">Ver agenda</a>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6"><div class="ficha"><div class="fecha">18 ene</div><strong>Club de lectura</strong><p class="mb-1">19:00 · Gratis</p><small>Comentamos <em>La casa de los faroles</em>.</small></div></div>
+      <div class="col-md-6"><div class="ficha"><div class="fecha">24 ene</div><strong>Cuentacuentos</strong><p class="mb-1">11:30 · 3 €</p><small>Para niños de 4 a 8 años, con chocolate caliente.</small></div></div>
+    </div>
+  </div>
+</section>
+
+<div id="pie"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
