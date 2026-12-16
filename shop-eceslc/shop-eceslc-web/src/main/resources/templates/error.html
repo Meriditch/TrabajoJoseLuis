@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Error')}"><title>Error</title></head>
+<body>
+<header th:replace="~{fragments/layout :: cabecera}"></header>
+<main class="auth"><div class="form-card">
+  <h1 th:text="${status} ?: 'Error'">404</h1>
+  <p class="sub">Esta página no está en las estanterías.</p>
+  <a class="btn primary full" th:href="@{/}">Volver al inicio</a>
+</div></main>
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>

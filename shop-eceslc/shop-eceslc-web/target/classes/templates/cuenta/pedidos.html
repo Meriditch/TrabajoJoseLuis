@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Mis pedidos')}"><title>Mis pedidos</title></head>
+<body>
+<header th:replace="~{fragments/layout :: cabecera}"></header>
+<main class="section account">
+  <aside th:replace="~{fragments/layout :: menuCuenta('pedidos')}"></aside>
+  <div class="account-body">
+    <h1>Mis pedidos</h1>
+    <p class="empty" th:if="${#lists.isEmpty(pedidos)}">Todavía no has hecho ningún pedido. <a th:href="@{/libros}">Empieza por las estanterías</a>.</p>
+    <!-- Modelo: pedidos (List<Pedido>: id/numero, fecha LocalDateTime, estado, total, lineas[libro,cantidad,precioUnitario]) -->
+    <details class="order" th:each="p : ${pedidos}">
+      <summary>
+        <span class="num" th:text="'Pedido #' + ${p.numero}">Pedido #1001</span>
+        <span th:text="${#temporals.format(p.fecha,'dd/MM/yyyy')}">01/01/2026</span>
+        <span class="badge" th:text="${p.estado}" th:classappend="'estado-' + ${#strings.toLowerCase(p.estado)}">PENDIENTE</span>
+        <b th:text="${#numbers.formatCurrency(p.total)}">0 €</b>
+      </summary>
+      <table class="table">
+        <thead><tr><th>Libro</th><th>Cant.</th><th>Precio</th><th>Importe</th></tr></thead>
+        <tbody>
+          <tr th:each="l : ${p.lineas}">
+            <td><a th:href="@{/libros/{id}(id=${l.libro.id})}" th:text="${l.libro.titulo}">Título</a></td>
+            <td th:text="${l.cantidad}">1</td>
+            <td th:text="${#numbers.formatCurrency(l.precioUnitario)}">9,99 €</td>
+            <td th:text="${#numbers.formatCurrency(l.precioUnitario * l.cantidad)}">9,99 €</td>
+          </tr>
+        </tbody>
+      </table>
+    </details>
+  </div>
+</main>
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>

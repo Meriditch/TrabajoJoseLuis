@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Eventos')}"><title>Eventos</title></head>
+<body>
+<header th:replace="~{fragments/layout :: cabecera}"></header>
+<main class="section narrow">
+  <div class="section-head"><h1>Eventos</h1><p>Aforo pequeño: conviene reservar.</p></div>
+  <!-- Modelo: eventos (List<Evento>: id, fecha LocalDate, horario, tipo, titulo, precio BigDecimal) -->
+  <ul class="events">
+    <li th:each="e : ${eventos}">
+      <time><span th:text="${#temporals.format(e.fecha,'dd')}">10</span><br><span th:text="${#temporals.format(e.fecha,'MMM')}">Oct</span></time>
+      <div><b th:text="${e.titulo}">Cuentacuentos</b>
+        <span th:text="${e.tipo} + ' · ' + ${e.horario} + ' · ' + (${e.precio.signum() == 0} ? 'Gratis' : ${#numbers.formatCurrency(e.precio)})">Tipo · horario · precio</span></div>
+      <form th:action="@{/eventos/{id}/reservar(id=${e.id})}" method="post"><button class="btn primary small">Reservar</button></form>
+    </li>
+  </ul>
+  <p class="empty" th:if="${#lists.isEmpty(eventos)}">No hay eventos programados.</p>
+</main>
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>

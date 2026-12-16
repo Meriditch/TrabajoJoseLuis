@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Inicio')}"><title>Inicio</title></head>
+<body>
+<header th:replace="~{fragments/layout :: cabecera}"></header>
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">Librería independiente con café</p>
+      <h1>Buenos libros, elegidos por gente que los ha leído.</h1>
+      <p>Novedades, clásicos, infantil y poesía, con recomendaciones escritas a mano. Pide el libro que no encuentras y lo traemos en 1 a 3 días.</p>
+      <div class="hero-actions">
+        <a class="btn primary" th:href="@{/libros}">Ver el catálogo</a>
+        <a class="btn ghost" th:href="@{/visita}">Cómo llegar</a>
+      </div>
+      <!-- Modelo opcional: boolean abierto -->
+      <p class="status"
+         th:classappend="${abierto ?: false} ? 'open'"
+         th:text="${abierto ?: false} ? 'Abierto ahora' : 'Cerrado ahora'">Cerrado ahora</p>
+    </div>
+    <!-- Modelo: destacados (List<Libro>, 4 elementos) -->
+    <div class="hero-shelf" aria-hidden="true" th:if="${destacados != null and !#lists.isEmpty(destacados)}">
+      <th:block th:each="l : ${destacados}">
+        <div th:if="${l != null}" th:replace="~{fragments/layout :: portada(${l})}"></div>
+      </th:block>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Recomendados por el equipo</h2>
+      <p>Cada libro de la mesa de entrada lo ha leído uno de nosotros.</p>
+    </div>
+    <!-- Modelo: recomendados (List<Libro>) -->
+    <div class="grid" th:if="${recomendados != null and !#lists.isEmpty(recomendados)}">
+      <th:block th:each="l : ${recomendados}">
+        <th:block th:if="${l != null}" th:replace="~{fragments/layout :: tarjeta(${l})}"/>
+      </th:block>
+    </div>
+    <p class="more"><a class="btn primary" th:href="@{/libros}">Ver todos los libros</a></p>
+  </section>
+</main>
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>
