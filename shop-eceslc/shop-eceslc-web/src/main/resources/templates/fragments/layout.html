@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<!-- Fragmentos reutilizables: head, cabecera, pie, portada, tarjeta, menuCuenta -->
+<head th:fragment="head(titulo)">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${titulo} + ' · Bramble & Quire'">Bramble & Quire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,700;1,7..72,400&family=Kalam&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<header class="nav" th:fragment="cabecera">
+  <a class="brand" th:href="@{/}">
+    <span class="mark"><i></i><i></i><i></i></span>
+    <span><strong>Bramble &amp; Quire</strong><small>Libros y café, Lantern Row</small></span>
+  </a>
+  <nav>
+    <a th:href="@{/libros}">Libros</a>
+    <a th:href="@{/eventos}">Eventos</a>
+    <a th:href="@{/visita}">Visítanos</a>
+    <!-- Invitado -->
+    <a sec:authorize="isAnonymous()" th:href="@{/login}">Entrar</a>
+    <!-- Con sesión iniciada -->
+    <a sec:authorize="isAuthenticated()" th:href="@{/cuenta/perfil}">Mi cuenta</a>
+    <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" class="inline">
+      <button class="link-btn">Salir</button>
+    </form>
+    <!-- Atributo de sesión/modelo: carrito.totalUnidades -->
+    <a class="cart-btn" th:href="@{/carrito}">Carrito
+      <span th:text="${carrito != null} ? ${carrito.totalUnidades} : 0">0</span></a>
+  </nav>
+</header>
+
+<footer th:fragment="pie">
+  <strong>Bramble &amp; Quire</strong>
+  <span>Librería independiente con café desde 2014 · 14 Lantern Row, Ravensmere</span>
+</footer>
+
+<!-- Portada dibujada con CSS. Recibe un Libro (colorBase, colorPlaca, titulo, autor) -->
+<div th:fragment="portada(libro)" class="cover"
+     th:style="'--bg:' + ${libro.colorBase} + ';--plate:' + ${libro.colorPlaca}">
+  <div class="plate"><b th:text="${libro.titulo}">Título</b><hr><small th:text="${libro.autor}">Autor</small></div>
+</div>
+
+<!-- Tarjeta de libro (catálogo e inicio) -->
+<article th:fragment="tarjeta(libro)" class="card">
+  <a class="shelf" th:href="@{/libros/{id}(id=${libro.id})}">
+    <div th:replace="~{fragments/layout :: portada(${libro})}"></div>
+  </a>
+  <div class="talker" th:if="${libro.nota != null}">
+    <b th:text="${libro.recomendadoPor} + ' recomienda'">Nell recomienda</b>
+    <p th:text="${libro.nota}">Nota del librero</p>
+  </div>
+  <div class="meta">
+    <div><h3><a th:href="@{/libros/{id}(id=${libro.id})}" th:text="${libro.titulo}">Título</a></h3>
+         <span th:text="${libro.autor}">Autor</span></div>
+    <div class="price" th:text="${#numbers.formatCurrency(libro.precio)}">9,99 €</div>
+  </div>
+  <form th:action="@{/carrito/agregar/{id}(id=${libro.id})}" method="post">
+    <button class="add" type="submit">Añadir al carrito</button>
+  </form>
+</article>
+
+<!-- Menú lateral de la zona de cliente. Parámetro: 'perfil' o 'pedidos' -->
+<aside th:fragment="menuCuenta(activo)" class="account-menu">
+  <h2 th:text="'Hola, ' + ${usuario.nombre}">Hola</h2>
+  <a th:href="@{/cuenta/perfil}" th:classappend="${activo == 'perfil'} ? 'active'">Mis datos</a>
+  <a th:href="@{/cuenta/pedidos}" th:classappend="${activo == 'pedidos'} ? 'active'">Mis pedidos</a>
+  <form th:action="@{/logout}" method="post"><button class="link-btn">Cerrar sesión</button></form>
+</aside>
+</body>
+</html>

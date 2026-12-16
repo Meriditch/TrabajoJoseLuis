@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Mis datos')}"><title>Mis datos</title></head>
+<body>
+<header th:replace="~{fragments/layout :: cabecera}"></header>
+<main class="section account">
+  <aside th:replace="~{fragments/layout :: menuCuenta('perfil')}"></aside>
+  <div class="account-body">
+    <h1>Mis datos</h1>
+    <!-- Modelo: usuario (nombre, apellidos, email, telefono, fechaAlta, totalPedidos, direccion{calle,ciudad,codigoPostal,pais}) -->
+    <div class="stats">
+      <div><b th:text="${usuario.totalPedidos}">0</b><span>pedidos</span></div>
+      <div><b th:text="${#temporals.format(usuario.fechaAlta,'dd/MM/yyyy')}">01/01/2026</b><span>cliente desde</span></div>
+    </div>
+    <p class="alert ok" th:if="${exito}" th:text="${exito}">Cambios guardados.</p>
+    <p class="alert error" th:if="${error}" th:text="${error}">Ha ocurrido un error.</p>
+
+    <!-- Modelo: perfilForm (datos editables) -->
+    <form class="form-card flat" th:action="@{/cuenta/perfil}" th:object="${perfilForm}" method="post">
+      <h2>Datos personales</h2>
+      <div class="two">
+        <div class="field"><label for="nombre">Nombre</label><input id="nombre" th:field="*{nombre}" required>
+          <small class="error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}">Error</small></div>
+        <div class="field"><label for="apellidos">Apellidos</label><input id="apellidos" th:field="*{apellidos}" required>
+          <small class="error" th:if="${#fields.hasErrors('apellidos')}" th:errors="*{apellidos}">Error</small></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="email">Email</label><input id="email" th:value="${usuario.email}" readonly></div>
+        <div class="field"><label for="telefono">Teléfono</label><input id="telefono" th:field="*{telefono}"></div>
+      </div>
+      <h2>Dirección de envío</h2>
+      <div class="field"><label for="calle">Calle y número</label><input id="calle" th:field="*{calle}"></div>
+      <div class="two">
+        <div class="field"><label for="ciudad">Ciudad</label><input id="ciudad" th:field="*{ciudad}"></div>
+        <div class="field"><label for="cp">Código postal</label><input id="cp" th:field="*{codigoPostal}"></div>
+      </div>
+      <div class="field"><label for="pais">País</label><input id="pais" th:field="*{pais}"></div>
+      <button class="btn primary" type="submit">Guardar cambios</button>
+    </form>
+
+    <!-- Cambio de contraseña: POST /cuenta/password con actual, nueva, confirmar -->
+    <form class="form-card flat" th:action="@{/cuenta/password}" method="post">
+      <h2>Cambiar contraseña</h2>
+      <div class="field"><label for="actual">Contraseña actual</label><input id="actual" name="actual" type="password" autocomplete="current-password" required></div>
+      <div class="two">
+        <div class="field"><label for="nueva">Nueva contraseña</label><input id="nueva" name="nueva" type="password" autocomplete="new-password" required></div>
+        <div class="field"><label for="confirmar">Repite la nueva</label><input id="confirmar" name="confirmar" type="password" autocomplete="new-password" required></div>
+      </div>
+      <button class="btn primary" type="submit">Actualizar contraseña</button>
+    </form>
+  </div>
+</main>
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>

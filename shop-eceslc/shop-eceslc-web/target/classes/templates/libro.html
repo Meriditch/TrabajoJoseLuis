@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Libro')}"><title>Libro</title></head>
+<body>
+<header th:replace="~{fragments/layout :: cabecera}"></header>
+<main class="section detail">
+  <!-- Modelo: libro (Libro) -->
+  <div class="detail-cover"><div th:replace="~{fragments/layout :: portada(${libro})}"></div></div>
+  <div class="detail-info">
+    <p class="crumbs"><a th:href="@{/libros}">Libros</a> / <a th:href="@{/libros(categoria=${libro.categoria.nombre})}" th:text="${libro.categoria.nombre}">Ficción</a></p>
+    <h1 th:text="${libro.titulo}">Título del libro</h1>
+    <p class="author" th:text="${libro.autor}">Autor</p>
+    <p class="price big" th:text="${#numbers.formatCurrency(libro.precio)}">18,99 €</p>
+    <p th:text="${libro.descripcion}">Descripción del libro.</p>
+    <div class="talker" th:if="${libro.nota != null}">
+      <b th:text="${libro.recomendadoPor} + ' recomienda'">Nell recomienda</b><p th:text="${libro.nota}">Nota</p></div>
+    <p class="stock" th:text="${libro.stock > 0} ? 'En stock (' + ${libro.stock} + ' uds.)' : 'Sin stock: lo pedimos en 1 a 3 días'">En stock</p>
+    <form th:action="@{/carrito/agregar/{id}(id=${libro.id})}" method="post" class="buy">
+      <label>Cantidad <input type="number" name="cantidad" value="1" min="1" max="10"></label>
+      <button class="btn primary" type="submit">Añadir al carrito</button>
+    </form>
+  </div>
+</main>
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>

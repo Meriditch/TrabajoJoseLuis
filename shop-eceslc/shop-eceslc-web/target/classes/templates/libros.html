@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Libros')}"><title>Libros</title></head>
+<body>
+<header th:replace="~{fragments/layout :: cabecera}"></header>
+<main class="section">
+  <div class="section-head"><h1>Nuestras estanterías</h1>
+    <p>Filtra por categoría, busca por título o autor y ordena como prefieras.</p></div>
+
+  <div class="toolbar">
+    <!-- Modelo: categorias (List<Categoria> con nombre y totalLibros), categoriaActual (String, null = todas) -->
+    <div class="chips">
+      <a class="chip" th:href="@{/libros}" th:classappend="${categoriaActual == null} ? 'active'">Todos</a>
+      <a class="chip" th:each="c : ${categorias}" th:href="@{/libros(categoria=${c.nombre})}"
+         th:classappend="${c.nombre == categoriaActual} ? 'active'">
+        <span th:text="${c.nombre}">Ficción</span><small th:text="${c.totalLibros}">3</small></a>
+    </div>
+    <!-- GET /libros?q=&orden=&categoria= -->
+    <form class="tools" th:action="@{/libros}" method="get">
+      <input type="hidden" name="categoria" th:value="${categoriaActual}">
+      <input type="search" name="q" th:value="${q}" placeholder="Buscar título o autor…" aria-label="Buscar">
+      <select name="orden" aria-label="Ordenar">
+        <option value="" th:selected="${orden == null}">Recomendados</option>
+        <option value="precio_asc" th:selected="${orden == 'precio_asc'}">Precio: menor a mayor</option>
+        <option value="precio_desc" th:selected="${orden == 'precio_desc'}">Precio: mayor a menor</option>
+        <option value="titulo" th:selected="${orden == 'titulo'}">Título A–Z</option>
+      </select>
+      <button class="btn primary small" type="submit">Aplicar</button>
+    </form>
+  </div>
+
+  <!-- Modelo: libros (Page<Libro>) -->
+  <p class="count" th:text="${libros.totalElements} + ' libros'">12 libros</p>
+  <div class="grid">
+    <th:block th:each="l : ${libros.content}"><th:block th:replace="~{fragments/layout :: tarjeta(${l})}"/></th:block>
+    <p class="empty" th:if="${libros.empty}">No hay libros con esa búsqueda. Prueba otra categoría.</p>
+  </div>
+
+  <nav class="pager" th:if="${libros.totalPages > 1}">
+    <a th:if="${libros.hasPrevious()}" th:href="@{/libros(categoria=${categoriaActual},q=${q},orden=${orden},page=${libros.number - 1})}">← Anterior</a>
+    <span th:text="'Página ' + ${libros.number + 1} + ' de ' + ${libros.totalPages}">Página 1 de 2</span>
+    <a th:if="${libros.hasNext()}" th:href="@{/libros(categoria=${categoriaActual},q=${q},orden=${orden},page=${libros.number + 1})}">Siguiente →</a>
+  </nav>
+</main>
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>

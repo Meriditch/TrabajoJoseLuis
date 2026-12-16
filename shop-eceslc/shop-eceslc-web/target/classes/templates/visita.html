@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Visítanos')}"><title>Visítanos</title></head>
+<body>
+<header th:replace="~{fragments/layout :: cabecera}"></header>
+<main class="section">
+  <div class="visit">
+    <div>
+      <h1>14 Lantern Row, a dos minutos de la plaza del mercado.</h1>
+      <p>Busca la puerta verde y el banco de libros de segunda mano en la entrada. Planta baja sin escalones; los libros de segunda mano están arriba. Se admiten perros.</p>
+      <p class="contact">01632 960638 · hello@brambleandquire.co.uk<br>14 Lantern Row, Ravensmere, RV2 4QE</p>
+    </div>
+    <table class="hours">
+      <caption>Horario de tienda y café</caption>
+      <tbody>
+        <tr><th>Lunes a miércoles</th><td>9:00 – 17:30</td></tr>
+        <tr><th>Jueves</th><td>9:00 – 20:00</td></tr>
+        <tr><th>Viernes y sábado</th><td>9:00 – 17:30</td></tr>
+        <tr><th>Domingo</th><td>11:00 – 16:00</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="cafe">
+    <div><h2>Café de la esquina</h2><p>Seis mesas, buen café y una tarta que cambia cada día. Leche vegetal sin coste extra.</p></div>
+    <dl>
+      <div><dt>Café de filtro</dt><dd>2,80 €</dd></div>
+      <div><dt>Flat white o latte</dt><dd>3,40 €</dd></div>
+      <div><dt>Té para uno</dt><dd>2,40 €</dd></div>
+      <div><dt>Tarta del día</dt><dd>3,50 €</dd></div>
+      <div><dt>Sopa y pan (desde mediodía)</dt><dd>6,80 €</dd></div>
+    </dl>
+  </div>
+</main>
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>

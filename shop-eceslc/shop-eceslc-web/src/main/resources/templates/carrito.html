@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Carrito')}"><title>Carrito</title></head>
+<body>
+<header th:replace="~{fragments/layout :: cabecera}"></header>
+<main class="section narrow">
+  <h1>Tu carrito</h1>
+  <!-- Modelo: carrito (lineas, subtotal, envio, total). Cada línea: libro, cantidad, subtotal -->
+  <p class="empty" th:if="${carrito == null or #lists.isEmpty(carrito.lineas)}">
+    Tu carrito está vacío. <a th:href="@{/libros}">Elige un libro de las estanterías</a>.</p>
+
+  <th:block th:if="${carrito != null and !#lists.isEmpty(carrito.lineas)}">
+    <table class="table cart-table">
+      <thead><tr><th colspan="2">Libro</th><th>Precio</th><th>Cantidad</th><th>Total</th><th></th></tr></thead>
+      <tbody>
+        <tr th:each="l : ${carrito.lineas}">
+          <td class="mini"><div th:replace="~{fragments/layout :: portada(${l.libro})}"></div></td>
+          <td><b th:text="${l.libro.titulo}">Título</b><br><small th:text="${l.libro.autor}">Autor</small></td>
+          <td th:text="${#numbers.formatCurrency(l.libro.precio)}">9,99 €</td>
+          <td>
+            <form th:action="@{/carrito/actualizar/{id}(id=${l.libro.id})}" method="post" class="qty-form">
+              <input type="number" name="cantidad" th:value="${l.cantidad}" min="1" max="10">
+              <button class="link-btn">Actualizar</button>
+            </form>
+          </td>
+          <td th:text="${#numbers.formatCurrency(l.subtotal)}">9,99 €</td>
+          <td><form th:action="@{/carrito/eliminar/{id}(id=${l.libro.id})}" method="post"><button class="link-btn danger">Eliminar</button></form></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="summary">
+      <div class="row"><span>Subtotal</span><b th:text="${#numbers.formatCurrency(carrito.subtotal)}">0 €</b></div>
+      <div class="row"><span>Envío</span><b th:text="${carrito.envio > 0} ? ${#numbers.formatCurrency(carrito.envio)} : 'Gratis'">Gratis</b></div>
+      <div class="row total"><span>Total</span><b th:text="${#numbers.formatCurrency(carrito.total)}">0 €</b></div>
+      <!-- Requiere sesión iniciada -->
+      <form sec:authorize="isAuthenticated()" th:action="@{/pedidos/confirmar}" method="post">
+        <button class="btn primary full" type="submit">Finalizar pedido</button></form>
+      <a sec:authorize="isAnonymous()" class="btn primary full" th:href="@{/login}">Inicia sesión para finalizar</a>
+      <form th:action="@{/carrito/vaciar}" method="post"><button class="link-btn">Vaciar carrito</button></form>
+    </div>
+  </th:block>
+</main>
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>
